@@ -1,0 +1,64 @@
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+    {{ $description := "" }}
+    {{ with .Description }}
+      {{ $description = . }}
+    {{ else }}
+      {{ with .Summary }}{{ $description = . | plainify | truncate 160 }}{{ else }}{{ $description = .Site.Params.description | default .Site.Title }}{{ end }}
+    {{ end }}
+    <meta name="description" content="{{ $description }}" />
+
+    {{/* Utility pages (e.g. the /contact redirect) should stay out of search results */}}
+    {{ if .Params.noindex }}
+    <meta name="robots" content="noindex, nofollow" />
+    {{ end }}
+
+    <link rel="canonical" href="{{ .Permalink }}" />
+
+    <!--mobile responsive meta-->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="{{ .Site.Title }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+    <meta property="og:description" content="{{ $description }}" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:locale" content="nl_NL" />
+    {{ with .Site.Params.ogimage }}
+    <meta property="og:image" content="{{ . | absURL }}" />
+    {{ end }}
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+    <meta name="twitter:description" content="{{ $description }}" />
+    {{ with .Site.Params.ogimage }}
+    <meta name="twitter:image" content="{{ . | absURL }}" />
+    {{ end }}
+
+    {{hugo.Generator}}
+
+    {{ "<!-- Critical CSS -->" | safeHTML }}
+    {{$style :=  resources.Get "scss/critical.scss" | css.Sass | resources.Minify }}
+    <link href="{{ $style.Permalink }}" rel="stylesheet" />
+
+    {{"<!-- Favicon -->" | safeHTML}}
+    <link rel="shortcut icon" href="{{ "images/favicon.ico" | absURL }}" type="image/x-icon" />
+    <link rel="icon" href="{{ "images/favicon.png" | absURL }}" type="image/x-icon" />
+
+    {{ with .Site.Params.googleAnalytics }}
+    {{ "<!-- Global Site Tag (gtag.js) - Google Analytics -->" | safeHTML }}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', '{{ . }}');
+
+    </script>
+    {{ end }}
+  </head>

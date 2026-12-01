@@ -1,0 +1,21 @@
+{{/* /contact does not exist as its own page on this single-page site:
+     redirect visitors to the contact section on the homepage. */}}
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ .Title }} | {{ .Site.Title }}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="{{ .Site.BaseURL }}#contact" />
+    <meta http-equiv="refresh" content="0; url={{ .Site.BaseURL }}#contact" />
+    <script>
+      window.location.replace("{{ .Site.BaseURL }}#contact");
+    </script>
+  </head>
+  <body>
+    <p>
+      U wordt doorgestuurd naar
+      <a href="{{ .Site.BaseURL }}#contact">de contactgegevens op de hoofdpagina</a>.
+    </p>
+  </body>
+</html>

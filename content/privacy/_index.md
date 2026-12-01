@@ -2,6 +2,7 @@
 title: "Privacy verklaring"
 date: 2022-01-08T12:51:52+06:00
 subtitle: ""
+description: "Privacyverklaring van Klokreparatie Joure (Pasveer Klokken): welke persoonsgegevens wij verwerken, hoe lang wij ze bewaren en hoe wij ze beveiligen."
 ---
 Pasveer Klokken, gevestigd aan Midstraat 37
 8501 AD
